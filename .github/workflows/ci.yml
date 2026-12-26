@@ -1,0 +1,12 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  run-notebook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Run the whole notebook and check that it finishes without errors
+        run: jupyter nbconvert --to notebook --execute --output /tmp/check.ipynb Monte_Carlo_Portfolio.ipynb
